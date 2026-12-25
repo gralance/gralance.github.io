@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le (Lance) Cheng — Machine Learning &amp; AI Engineering</title>
+<meta name="description" content="Le (Lance) Cheng — M.S. in AI (Machine Learning) at Northeastern. Focused on machine learning and AI engineering.">
+<meta property="og:title" content="Le (Lance) Cheng — Machine Learning &amp; AI Engineering">
+<meta property="og:description" content="M.S. in AI (Machine Learning) at Northeastern. Projects in reinforcement learning, LLM grounding evaluation, and AI-assisted learning.">
+<meta property="og:image" content="https://gralance.github.io/assets/dqn-inside-network.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1a1a1a; --muted:#5b5b5b; --line:#e4e2dc; --bg:#fbfaf7; --accent:#1F3A5F; --tag:#eef1f6; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font: 17px/1.6 "Source Serif 4", Georgia, serif; counter-reset: sec fig tab; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; }
+  a { color: var(--accent); }
+  .sans { font-family: Inter, system-ui, sans-serif; }
+
+  /* Hero */
+  .hero h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 .3rem; }
+  .hero .tagline { font-size: 1.15rem; margin: 0 0 .6rem; }
+  .hero .meta { color: var(--muted); font-size: .95rem; font-style: italic; margin: 0 0 1rem; }
+  .status { display:inline-block; font: 500 .85rem Inter, sans-serif; background:#e7f3ec; color:#1d6b3f;
+            padding:.3rem .7rem; border-radius: 999px; margin-bottom: 1rem; }
+  .btns { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .btn { font: 500 .9rem Inter, sans-serif; text-decoration:none; padding:.6rem 1rem; border-radius:8px;
+         border:1px solid var(--accent); color:var(--accent); min-height:44px; display:inline-flex; align-items:center; }
+  .btn.primary { background:var(--accent); color:#fff; }
+
+  /* Abstract */
+  .abstract { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; margin: 2rem 0; }
+  .abstract b.lbl { font-variant: small-caps; letter-spacing:.03em; }
+
+  /* Numbered sections, LaTeX feel */
+  h2 { font-size: 1.35rem; margin: 2.4rem 0 .8rem; padding-bottom:.3rem; border-bottom: 1px solid var(--line);
+       counter-increment: sec; }
+  h2::before { content: counter(sec) "\2002"; color: var(--accent); }
+  h3 { font-size: 1.12rem; margin: 0 0 .2rem; }
+
+  /* Project cards */
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin: 0 0 1.5rem; }
+  .card figure { margin:0; border-bottom:1px solid var(--line); }
+  .card img { display:block; width:100%; height:auto; }
+  .card .body { padding: 1rem 1.1rem 1.2rem; }
+  .card .sub { color:var(--muted); font-size:.92rem; font-style: italic; margin: 0 0 .6rem; }
+  .card p { margin: .4rem 0; }
+  .result { font-size:.95rem; background:#f6f4ee; border-radius:8px; padding:.55rem .75rem; margin:.7rem 0; }
+  .result b { color: var(--accent); }
+  .tags { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.7rem; }
+  .tags span { font: 500 .75rem Inter, sans-serif; background:var(--tag); color:#33405a; padding:.2rem .5rem; border-radius:4px; }
+  figcaption { font-size:.85rem; color:var(--muted); padding:.5rem 1.1rem; counter-increment: fig; }
+  figcaption::before { content: "Figure " counter(fig) ". "; font-weight:600; color:var(--ink); }
+  .ph { background: repeating-linear-gradient(45deg,#f3f1ea,#f3f1ea 10px,#ece9e0 10px,#ece9e0 20px);
+        height: 180px; display:flex; align-items:center; justify-content:center; color:#8a8577; font: .85rem Inter, sans-serif; }
+
+  /* booktabs table */
+  .tcap { font-size:.85rem; color:var(--muted); margin:.8rem 0 .2rem; counter-increment: tab; }
+  .tcap::before { content:"Table " counter(tab) ". "; font-weight:600; color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; font-family:"Source Serif 4", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+  th, td { text-align:left; padding:.3rem .2rem; }
+  thead tr { border-top:2px solid #000; border-bottom:1px solid #000; }
+  tbody tr:last-child { border-bottom:2px solid #000; }
+  td.n, th.n { text-align:right; font-variant-numeric: tabular-nums; }
+
+  /* Experience timeline */
+  .job { margin-bottom: 1.3rem; }
+  .job .head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; }
+  .job .when { color:var(--muted); font-size:.92rem; }
+  .job .role { font-style: italic; color: var(--muted); font-size:.95rem; }
+  ul { padding-left: 1.2rem; margin:.4rem 0; } li { margin-bottom:.3rem; }
+
+  .notes li { list-style: none; margin-left:-1.2rem; padding:.5rem 0; border-bottom:1px dashed var(--line); }
+  .todo { background:#fff3c4; padding:0 .25rem; border-radius:3px; }
+  .skills { display:grid; grid-template-columns: 1fr; gap:.3rem; }
+  .skills div b { display:block; }
+  @media (min-width:760px){ .skills div b { display:inline-block; min-width:9.5rem; } }
+  .scroll table td, .scroll table th { white-space:nowrap; font-size:.85rem; }
+  .minis { display:grid; grid-template-columns:1fr; gap:1rem; }
+  .mini { margin:0; } .mini img { display:block; width:100%; height:180px; object-fit:cover; object-position:top; border-bottom:1px solid var(--line); }
+  .mini h3 { font-size:1.02rem; } .mini p { font-size:.95rem; }
+  @media (min-width:760px){ .minis { grid-template-columns:1fr 1fr; } }
+  footer { margin-top:3rem; color:var(--muted); font-size:.85rem; text-align:center; }
+
+  @media (min-width: 760px) {
+    body { font-size: 18px; }
+    .wrap { padding-top: 4rem; }
+    .hero h1 { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Le (Lance) Cheng</h1>
+  <p class="tagline">Reinforcement learning · LLM evaluation · AI-assisted learning</p>
+  <p class="meta">M.S. in Artificial Intelligence (Machine Learning) · Northeastern University · Boston</p>
+  <div class="status">● Seeking a Summer 2027 AI Engineering internship</div>
+  <div class="btns">
+    <a class="btn primary" href="assets/Le_Cheng_Resume.pdf">Résumé (PDF)</a>
+    <a class="btn" href="https://www.linkedin.com/in/le-cheng-northeastern">LinkedIn</a>
+    <a class="btn" href="https://github.com/gralance">GitHub</a>
+    <a class="btn" href="mailto:cheng.l1@northeastern.edu">Email</a>
+  </div>
+</header>
+
+<section class="abstract">
+  <b class="lbl">Abstract.</b> As a software engineer, I built LLM-powered coding agents and automated evaluation pipelines for hospital information systems, and a chat SDK serving 20M end users. In graduate school I am deepening my understanding of Transformers and the mathematics of machine learning. I use AI agents every day, both to build systems and to learn faster. The projects below show how I build with AI, and how I check that it works.
+</section>
+
+<h2>Experience</h2>
+<div class="job">
+  <div class="head"><h3>ASUS Intelligent Cloud Services</h3><span class="when">2023 – 2026 · Taipei</span></div>
+  <div class="role">Full Stack Engineer, AI tooling for hospital information systems</div>
+  <ul>
+    <li>Built a prototype LLM coding agent (LangGraph, ReAct) that turns PRDs into Vue.js components: <b>2 hours → 2 minutes</b> per widget.</li>
+    <li>Built an offline E2E evaluation pipeline for AI-generated code, replacing human review: <b>10 min → 1 min</b> per evaluation.</li>
+    <li>Built an MCP tool grounding the agent in 200+ pages of internal docs.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="head"><h3>Linc Global</h3><span class="when">2019 – 2022 · Taipei</span></div>
+  <div class="role">Software Engineer, ML customer-service chatbots</div>
+  <ul>
+    <li>Built a WebChat SDK serving <b>20M</b> end users: load time 5 s → 0.8 s.</li>
+    <li>Integrated an LSTM chatbot with 7 live-agent platforms, handing off ~1,000 inquiries/day at peak.</li>
+  </ul>
+</div>
+
+<h2>Selected Projects</h2>
+
+<article class="card">
+  <figure>
+    <img src="assets/dqn-inside-network.png" alt="Inside the DQN: input planes, four 2x2 convolution layers, and the value and advantage heads combining into a Q-value for the next shot." loading="lazy">
+    <figcaption>Inside the network during a live game: 10 input planes, four 2×2 conv layers, and the dueling heads. The next shot is the square with the highest Q = V + A − mean A.</figcaption>
+  </figure>
+  <div class="body">
+    <h3>Deep Q-Network Agent for Battleship</h3>
+    <p class="sub">Reinforcement learning · CS 5100 team project (4 members) · Northeastern · Fall 2026</p>
+    <p>A fully convolutional dueling Double DQN in PyTorch that scores every square by the shots still needed. A batched trainer plays 256 games in parallel on one GPU (100,000 games in 14 minutes). A probability-map input cuts shots per game by 13%, and 2×2 windows halve the weights while slightly improving play.</p>
+    <p class="tcap">Mean shots to sink the fleet ± 95% CI, 10×10 board, 2,000 held-out test boards (lower is better). A random shooter needs about 95.</p>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Method</th><th class="n">Weights</th><th class="n">Shots</th></tr></thead>
+      <tbody>
+        <tr><td>DQN, board only, 3×3</td><td class="n">34,626</td><td class="n">53.00 ± 0.45</td></tr>
+        <tr><td>DQN, board only, 2×2</td><td class="n">17,826</td><td class="n">51.07 ± 0.51</td></tr>
+        <tr><td>DQN + density map, 3×3</td><td class="n">34,914</td><td class="n">45.85 ± 0.32</td></tr>
+        <tr><td><b>DQN + density map, 2×2</b></td><td class="n"><b>17,954</b></td><td class="n"><b>45.20 ± 0.36</b></td></tr>
+        <tr><td>Probability-density heuristic</td><td class="n">–</td><td class="n">44.65 ± 0.40</td></tr>
+      </tbody>
+    </table></div>
+    
+    <div class="btns" style="margin-top:.8rem">
+      <a class="btn primary" href="assets/dqn-2x2-windows.pdf" target="_blank" rel="noopener">View slides (PDF)</a>
+      <a class="btn" href="assets/dqn-2x2-windows.pptx" download>Download .pptx</a>
+      <a class="btn" href="https://github.com/ZiyangChen03/AI-foundation-group-project" target="_blank" rel="noopener">Code (GitHub)</a>
+    </div>
+    <div class="tags"><span>PyTorch</span><span>Double DQN</span><span>Dueling heads</span><span>CNN</span><span>GPU batching</span></div>
+  </div>
+</article>
+
+<article class="card">
+    <div class="body">
+    <h3>CareerSaver: Keeping LLM-Tailored Résumés Truthful</h3>
+    <p class="sub">Personal project · evaluation study (pilot) · 2026</p>
+    <p>An LLM tailors my résumé to each job, so the risk is hallucination. Every draft may use only a verified fact base, every number and tool must trace to its source, and an opt-in claim-level verifier rejects any unsupported claim. To test these safeguards rather than trust them, I built an LLM-judge benchmark with bootstrap 95% CIs.</p>
+    <p class="tcap">Fabrication rate and cost per résumé. Pilot scale (2 job descriptions, 304 claims), so the rate difference is not significant; the cost difference is.</p>
+    <div class="scroll" style="overflow-x:auto"><table>
+      <thead><tr><th>Safeguards</th><th class="n">Fabrication</th><th class="n">Cost</th><th class="n">Latency</th></tr></thead>
+      <tbody>
+        <tr><td>Fact-base prompt + rule checks</td><td class="n">0–3.3%</td><td class="n">$0.15–0.19</td><td class="n">29 s</td></tr>
+        <tr><td><b>+ claim-level verifier</b></td><td class="n"><b>0%</b></td><td class="n">$0.33–0.56</td><td class="n">60–94 s</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Finding.</b> The benchmark exposed a real gap: the summary was checked only against the whole fact base, so a tool could be credited to the wrong project. The verifier closes it, at 2–3× the cost.</p>
+    <div class="tags"><span>LLM-as-judge</span><span>Hallucination eval</span><span>Bootstrap CI</span><span>Claude</span><span>Python</span></div>
+  </div>
+</article>
+
+<h2>AI-Assisted Learning</h2>
+<p class="noindent">Tools I built with Claude Code to learn faster.</p>
+<div class="minis">
+<article class="card mini">
+  <img src="assets/plms-dashboard.png" alt="Personal learning management system dashboard" loading="lazy">
+  <div class="body">
+    <h3>Personal Learning Management System</h3>
+    <p>Turns lecture series into a course site. For every lecture, Claude drafts notes, key points and a LaTeX handout that I study from instead of re-watching hours of video. Currently: Stanford CME295 (Transformers &amp; LLMs).</p>
+    <div class="tags"><span>Python</span><span>Flask</span><span>ffmpeg</span><span>Claude</span></div>
+  </div>
+</article>
+<article class="card mini">
+  <img src="assets/fasttranslate-card.png" alt="FastTranslate popup showing a translation and connected-speech annotations for a selected English sentence." loading="lazy">
+  <div class="body">
+    <h3>FastTranslate</h3>
+    <p>A Chrome extension for practicing North-American connected speech: select text, press <code>Alt+T</code>, and see where words link, reduce or flap, with IPA and audio. A local stage answers instantly; an LLM stage refines it.</p>
+    <div class="tags"><span>Chrome MV3</span><span>JavaScript</span><span>Claude</span><span>Google TTS</span></div>
+  </div>
+</article>
+</div>
+
+<h2>Education</h2>
+<div class="job">
+  <div class="head"><h3>Northeastern University</h3><span class="when">2026 – 2028</span></div>
+  <div class="role">M.S. in Artificial Intelligence, Concentration in Machine Learning · GPA 3.50</div>
+</div>
+<div class="job">
+  <div class="head"><h3>National Taiwan University</h3></div>
+  <div class="role">B.S. in Computer Science</div>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <div><b>Machine Learning</b> PyTorch, NumPy, RL (DQN), CNNs</div>
+  <div><b>LLM / Agents</b> LangGraph, LangChain, MCP, computer-use agents, Langfuse</div>
+  <div><b>Engineering</b> Python, JavaScript, FastAPI, Django, PostgreSQL, React</div>
+  <div><b>Infrastructure</b> Docker, Kubernetes, AWS, GCP, Azure, CI/CD</div>
+</div>
+
+<footer>© 2026 Le Cheng · Last updated December 2026</footer>
+</div>
+</body>
+</html>
