@@ -31,6 +31,11 @@
          border:1px solid var(--accent); color:var(--accent); min-height:44px; display:inline-flex; align-items:center; }
   .btn.primary { background:var(--accent); color:#fff; }
 
+  .hero .id { display:flex; align-items:center; gap:1rem; margin-bottom:.6rem; }
+  .hero .id .tagline { margin:0; }
+  .avatar { width:84px; height:84px; border-radius:50%; object-fit:cover; flex:none;
+            border:2px solid #fff; box-shadow:0 0 0 1px var(--line); }
+  @media (min-width:760px){ .avatar { width:104px; height:104px; } }
   /* Abstract */
   .abstract { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; margin: 2rem 0; }
   .abstract b.lbl { font-variant: small-caps; letter-spacing:.03em; }
@@ -96,8 +101,13 @@
 <div class="wrap">
 
 <header class="hero">
-  <h1>Le (Lance) Cheng</h1>
-  <p class="tagline">Reinforcement learning · LLM evaluation · AI-assisted learning</p>
+  <div class="id">
+    <img class="avatar" src="assets/headshot.jpg" alt="Photo of Le (Lance) Cheng" width="104" height="104">
+    <div>
+      <h1>Le (Lance) Cheng</h1>
+      <p class="tagline">Reinforcement learning · LLM evaluation · AI-assisted learning</p>
+    </div>
+  </div>
   <p class="meta">M.S. in Artificial Intelligence (Machine Learning) · Northeastern University · Boston</p>
   <div class="status">● Seeking a Summer 2027 AI Engineering internship</div>
   <div class="btns">
