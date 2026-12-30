@@ -211,6 +211,21 @@
 
 <h2 id="learning">AI-Assisted Learning</h2>
 <p class="noindent">Tools I built with Claude Code to learn faster.</p>
+<article class="card">
+  <figure>
+    <a href="assets/transcriber-architecture.svg" target="_blank" rel="noopener" title="Open full-size diagram">
+      <img src="assets/transcriber-architecture.svg" alt="Architecture: built-in mic streams audio to a local Node server; whisper.cpp transcribes, LocalAgreement-2 commits words, and llama.cpp translates each sentence, all on the MacBook." loading="lazy">
+    </a>
+    <figcaption>Everything runs on the laptop: whisper.cpp for speech, llama.cpp for translation, both on the Metal GPU. Click to enlarge.</figcaption>
+  </figure>
+  <div class="body">
+    <h3>Live Lecture Transcriber</h3>
+    <p class="sub">Personal project · on-device speech recognition and translation · 2026</p>
+    <p>Built to keep up with fast-paced lectures in my second language: live English captions, translated sentence by sentence into Traditional Chinese, running entirely on a MacBook. Audio and text never leave the laptop.</p>
+    <p>whisper.cpp (large-v3-turbo, Metal) re-transcribes the unconfirmed audio about every 0.1&nbsp;s and commits only words that two consecutive passes agree on (LocalAgreement-2), shrinking the encoder context to the audio length to save time. Each confirmed sentence is translated by a local model through llama.cpp, in parallel with transcription.</p>
+    <div class="tags"><span>whisper.cpp</span><span>llama.cpp</span><span>Metal</span><span>Node.js</span><span>WebSocket</span></div>
+  </div>
+</article>
 <div class="minis">
 <article class="card mini">
   <img src="assets/plms-thumb.png" alt="Personal learning management system dashboard" loading="lazy">
@@ -224,8 +239,8 @@
   <img src="assets/fasttranslate-card.png" alt="FastTranslate popup showing a translation and connected-speech annotations for a selected English sentence." loading="lazy">
   <div class="body">
     <h3>FastTranslate</h3>
-    <p>A Chrome extension for practicing North-American connected speech: select text, press <code>Alt+T</code>, and see where words link, reduce or flap, with IPA and audio. A local stage answers instantly; an LLM stage refines it.</p>
-    <div class="tags"><span>Chrome MV3</span><span>JavaScript</span><span>Claude</span><span>Google TTS</span></div>
+    <p>A Chrome extension for practicing North-American connected speech: select text, press <code>Alt+T</code>, and see where words link, reduce or flap, with IPA and audio. Translation runs first on a local model (shared with the lecture transcriber), then falls back to OpenAI or Chrome&rsquo;s built-in Translator.</p>
+    <div class="tags"><span>Chrome MV3</span><span>JavaScript</span><span>OpenAI</span><span>Chrome Translator API</span><span>llama.cpp</span></div>
   </div>
 </article>
 </div>
